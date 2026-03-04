@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Liste L3 MIAGE!</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Accueil"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list>
+    @for(pers of personnes; track pers; let i = $index) {
+      <ion-item class="person-item">
+        <ion-label>
+          <h2><span class="person-number">{{i + 1}}.</span> {{pers?.email}}</h2>
+          <p>Identité: <strong>{{pers?.nom}} {{pers?.prenom}}</strong></p>
+          <p>Statut: <strong>{{pers?.statut}}</strong></p>
+        </ion-label>
+        <ion-button 
+          slot="end" 
+          color="danger" 
+          class="delete-button"
+          (click)="supprimerPersonne(pers)"
+          aria-label="Supprimer {{pers?.nom}} {{pers?.prenom}}">
+          <ion-icon name="close-circle" class="delete-icon"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+
+  @if(personnes.length === 0) {
+    <div class="empty-state">
+      <h3>Aucune personne enregistrée</h3>
+      <p>Commencez par ajouter une nouvelle personne depuis la page d'accueil</p>
+    </div>
+  }
+
+</ion-content>

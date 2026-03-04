@@ -1,0 +1,237 @@
+// Styles pour la page liste
+ion-list {
+  margin-top: 20px;
+}
+
+.person-item {
+  --background: #ffffff;
+  --border-style: none;
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    --background: #f8f9fa;
+    transform: translateY(-2px);
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+ion-label {
+  h2 {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .person-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 50%;
+      padding: 0;
+      text-align: center;
+      line-height: 1;
+      box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+      flex-shrink: 0;
+    }
+  }
+  
+  p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin: 4px 0;
+    
+    strong {
+      color: #34495e;
+      font-weight: 500;
+    }
+  }
+}
+
+// Bouton de suppression avec design croix amélioré et libellé
+.delete-button {
+  --border-radius: 20px;
+  --width: auto;
+  --height: 40px;
+  margin: 0 8px 0 0;
+  padding: 0 12px;
+  --background: #e74c3c;
+  --background-hover: #c0392b;
+  --background-activated: #a93226;
+  --box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+  --transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 90px;
+  
+  &:hover {
+    transform: scale(1.05);
+    --box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  // Effet de vague au clic
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  &:active::after {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.delete-icon {
+  color: white;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  
+  .delete-button:hover & {
+    transform: rotate(90deg) scale(1.1);
+  }
+  
+  .delete-button:active & {
+    transform: rotate(180deg) scale(0.9);
+  }
+}
+
+// Style du texte "Delete"
+.delete-button::part(native) {
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// Animation pour la suppression
+.delete-animation {
+  animation: slideOutFade 0.4s ease-out forwards;
+}
+
+@keyframes slideOutFade {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(20px) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+}
+
+// Header personnalisé avec gradient
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color: white;
+    --border-style: none;
+    
+    ion-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    
+    ion-back-button {
+      --color: white;
+      --background-hover: rgba(255, 255, 255, 0.1);
+      --border-radius: 20px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        --background: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+}
+
+// Content styling avec fond subtil
+ion-content {
+  --background: linear-gradient(135deg, #f5f6fa 0%, #e9ecef 100%);
+}
+
+// Effet de vide quand aucune personne
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #95a5a6;
+  animation: fadeIn 0.6s ease-out;
+  
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  
+  p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .delete-button {
+    --width: 40px;
+    --height: 40px;
+    
+    .delete-icon {
+      font-size: 20px;
+    }
+  }
+  
+  ion-label {
+    h2 {
+      font-size: 1rem;
+    }
+    
+    p {
+      font-size: 0.85rem;
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Hello L3 MIAGE!</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Enregistrement</ion-card-title>
+      <ion-card-subtitle>Ajout des acteurs</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      Entrer le nom, les prénoms et le statut avant de cliquer sur le bouton Valider.
+      <ion-list>
+        <ion-item>
+          <ion-label>Email : </ion-label>
+          <ion-input [(ngModel)]="email"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Nom : </ion-label>
+          <ion-input [(ngModel)]="nom"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Prénoms : </ion-label>
+          <ion-input [(ngModel)]="prenom"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label>Statut</ion-label>
+          <ion-select value="Etudiant" okText="OK" cancelText="Dismiss" [(ngModel)]="statut">
+            <ion-select-option value="Etudiant">Etudiant</ion-select-option>
+            <ion-select-option value="Enseignant">Enseignant</ion-select-option>
+            <ion-select-option value="Personnel">Personnel</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+      <ion-button shape="round" (click)="addFromForm()">Ajouter</ion-button>
+      
+      <!-- Affichage de la photo si prise -->
+      @if(photoUrl) {
+        <div class="photo-container">
+          <img [src]="photoUrl" alt="Photo" class="photo-preview" />
+        </div>
+      }
+      
+      <!-- Bouton pour prendre une photo -->
+      <ion-button shape="round" color="secondary" (click)="photo()" class="photo-button">
+        <ion-icon name="camera"></ion-icon>
+        Prendre une photo
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button (click)="onCancel()" expand="block" color="primary">CANCEL</ion-button>
+  <ion-button (click)="goToListe()" expand="block">Liste</ion-button>
+
+</ion-content>
